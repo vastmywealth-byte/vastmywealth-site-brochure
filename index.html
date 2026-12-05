@@ -240,6 +240,6 @@ $("sd").onclick=function(){var b=this;if($("f-hp").value){step(3);return}b.disab
 var p=new URLSearchParams();rows().forEach(function(r){p.append(r[2],r[3])});p.append("lang",document.documentElement.lang);p.append("page",location.href);
 function done(){b.disabled=false;$("wa").href=wa();step(3)}function fail(){b.disabled=false;$("er").hidden=false;$("wa").href=wa()}
 if(!ENQUIRY_URL){done();return}
-fetch(ENQUIRY_URL,{method:"POST",mode:"no-cors",body:p}).then(done,fail)};
+fetch(ENQUIRY_URL,{method:"POST",body:p}).then(function(r){return r.json()}).then(function(j){j&&j.ok?done():fail()},fail)};
 $("nw").onclick=function(){f.reset();nri();step(1)}})();
 </script></body></html>
